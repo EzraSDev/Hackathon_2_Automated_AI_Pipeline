@@ -1,7 +1,8 @@
 """Load DistilGPT2 without training or fine-tuning."""
 
-from transformers import AutoModelForCausalLM
+from typing import cast
 import torch
+from transformers import GPT2LMHeadModel
 
 
 MODEL_NAME = "distilgpt2"
@@ -9,7 +10,7 @@ MODEL_NAME = "distilgpt2"
 
 def main() -> None:
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    model = AutoModelForCausalLM.from_pretrained(MODEL_NAME)
+    model = cast(torch.nn.Module, GPT2LMHeadModel.from_pretrained(MODEL_NAME))
     model.to(device)
     model.eval()
 
